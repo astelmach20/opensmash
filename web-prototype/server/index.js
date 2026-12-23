@@ -808,14 +808,7 @@ async function handleRequest(req, res, vite) {
     req.method === "GET" &&
     (pathname === "/livez" || pathname === "/healthz" || pathname === "/readyz")
   ) {
-    return json(res, 200, {
-      ok: true,
-      database: jobDatabase.driver,
-      objectStore: objectStore.driver,
-      dispatcher: dispatcher.driver,
-      handoffRooms: handoffRooms.driver,
-      handoffIce: handoffIce.driver,
-    });
+    return json(res, 200, { ok: true });
   }
 
   if (req.method === "POST" && pathname.startsWith("/api/") && !mutationOriginAllowed(req)) {
@@ -855,7 +848,7 @@ async function handleRequest(req, res, vite) {
     if (!user) return json(res, 401, { error: "Sign in to use the fighter lab." });
   }
 
-  if (req.method === "POST" && pathname === "/api/dev/clear-rom") {
+  if (req.method === "POST" && pathname === "/api/clear-rom") {
     const cookie = [
       `${COOKIE_NAME}=`,
       "Path=/",
@@ -1339,5 +1332,8 @@ export function serverlessHandler(req, res) {
 if (!process.env.VERCEL) {
   server.listen(PORT, HOST, () => {
     console.log(`OpenSmash web: http://${HOST}:${PORT}`);
+    console.log(
+      `Drivers: database=${jobDatabase.driver} objectStore=${objectStore.driver} dispatcher=${dispatcher.driver} handoffRooms=${handoffRooms.driver} handoffIce=${handoffIce.driver}`,
+    );
   });
 }

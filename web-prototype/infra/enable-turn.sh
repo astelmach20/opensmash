@@ -8,8 +8,8 @@
 #
 # CLOUDFLARE_ACCOUNT_ID is optional when the credential sees exactly one
 # account. TURN must be enabled for the account first (dashboard → Realtime →
-# TURN). After this, https://<domain>/healthz should report
-# "handoffIce":"cloudflare".
+# TURN). After this, the service's startup log should report
+# handoffIce=cloudflare.
 set -euo pipefail
 
 cf_auth=()
@@ -64,6 +64,6 @@ echo "Attaching secrets to Cloud Run service ${SERVICE_NAME} (${REGION})…"
 gcloud run services update "$SERVICE_NAME" --region "$REGION" --project "$PROJECT_ID" --quiet \
   --update-secrets "CLOUDFLARE_TURN_KEY_ID=${ID_SECRET}:latest,CLOUDFLARE_TURN_KEY_API_TOKEN=${TOKEN_SECRET}:latest" >/dev/null
 
-url="$(gcloud run services describe "$SERVICE_NAME" --region "$REGION" --project "$PROJECT_ID" --format='value(status.url)')"
-echo "Done. Health: $(curl -fsS "${url}/healthz" 2>/dev/null || echo '(service URL not directly reachable; check https://smash.fun/healthz)')"
-echo "Expect \"handoffIce\":\"cloudflare\". deploy.sh will keep the secrets mounted on future deploys."
+echo "Done. Check the startup log for handoffIce=cloudflare:"
+echo "  gcloud run services logs read ${SERVICE_NAME} --region ${REGION} --project ${PROJECT_ID} --limit 50 | grep Drivers:"
+echo "deploy.sh will keep the secrets mounted on future deploys."
