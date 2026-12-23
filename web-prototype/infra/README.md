@@ -58,8 +58,8 @@ printf '%s' "$TURN_KEY_API_TOKEN" | gcloud secrets create opensmash-cloudflare-t
 
 `deploy.sh` detects both secrets and mounts them as `CLOUDFLARE_TURN_KEY_ID`
 and `CLOUDFLARE_TURN_KEY_API_TOKEN`; the API then mints 15-minute TURN
-credentials for each handoff via `GET /api/handoff/ice`. `/healthz` reports
-`"handoffIce": "cloudflare"` once active (`"stun"` means unconfigured). To
+credentials for each handoff via `GET /api/handoff/ice`. The startup log reports
+`handoffIce=cloudflare` once active (`stun` means unconfigured). To
 enable without a full deploy:
 
 ```bash

@@ -1191,7 +1191,7 @@ export default function App() {
 
   async function clearVerification() {
     setPageError("");
-    const response = await fetch("/api/dev/clear-rom", { method: "POST" });
+    const response = await fetch("/api/clear-rom",{ method: "POST" });
     if (!response.ok) {
       setPageError("Could not clear ROM verification");
       return;
